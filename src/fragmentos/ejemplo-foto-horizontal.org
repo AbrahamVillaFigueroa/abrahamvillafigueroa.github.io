@@ -1,7 +1,0 @@
-#+TITLE: Foto horizontal de ejemplo
-#+IMAGEN: img/ejemplo-horizontal.svg
-#+FUENTE: Ciudad de México, 2026
-#+DATE: 2026-11-20
-#+FILETAGS: :ciudad_de_México:
-
-Una imagen puede llevar un comentario debajo, que sólo se ve en su página.

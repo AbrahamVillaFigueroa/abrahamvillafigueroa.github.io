@@ -1,9 +1,0 @@
-#+TITLE: Nota larga de ejemplo
-#+DATE: 2026-10-01
-#+FILETAGS: :cine:escritura:tecnología:
-
-Esto es una nota más larga, de ejemplo, para ver cómo se comporta una tarjeta alta en la cuadrícula y cómo crece la tarjeta con el texto.
-
-Una nota puede tener varios párrafos, [[https://example.com][enlaces]] y /cursivas/. En la cuadrícula sólo se ve el principio; el resto se lee en su propia página, con sus etiquetas debajo.
-
-Este tercer párrafo existe nada más para que el texto sea lo bastante largo como para desbordar la tarjeta, si pasara del límite de palabras, terminaría en puntos suspensivos. Bórrese con todos los demás archivos =ejemplo-*=.

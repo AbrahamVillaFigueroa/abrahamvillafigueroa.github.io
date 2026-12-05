@@ -1,6 +1,0 @@
-#+TIPO: cita
-#+FUENTE: Francisco de Quevedo
-#+DATE: 2026-10-20
-#+FILETAGS: :literatura:arte:
-
-polvo serán, mas polvo enamorado.

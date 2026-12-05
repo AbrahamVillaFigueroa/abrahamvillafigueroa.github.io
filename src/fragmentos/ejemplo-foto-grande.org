@@ -1,5 +1,0 @@
-#+TITLE: Imagen grande de ejemplo
-#+IMAGEN: img/ejemplo-grande.svg
-#+FORMATO: grande
-#+DATE: 2026-06-30
-#+FILETAGS: :arte:
