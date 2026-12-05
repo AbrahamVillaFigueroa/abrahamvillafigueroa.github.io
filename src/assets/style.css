@@ -724,6 +724,9 @@ time {
   .post-body ol,
   .home-recent-list,
   .home-intro p { font-size: inherit; }
+  .post-body blockquote p { font-size: 0.95em; }
+  .post-body table,
+  .footnote-definition { font-size: 0.85em; }
 
   h1, h2, h3, h4 { font-size: inherit; }
   .post-title { font-size: 1.3rem; }
