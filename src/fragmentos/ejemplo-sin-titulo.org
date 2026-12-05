@@ -1,0 +1,4 @@
+#+DATE: 2026-08-20
+#+FILETAGS: :libros:
+
+Una nota sin título: también es válida. En la cuadrícula aparece sólo el texto.

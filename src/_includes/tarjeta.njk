@@ -1,0 +1,15 @@
+{#- One card in a .misc-grid. Expects `t`, a tarjeta from lib/miscelanea.js. -#}
+<article class="tarjeta tarjeta--{{ t.tipo }} tarjeta--{{ t.tamano }}">
+  {%- if t.tipo == "imagen" %}
+  <img src="{{ t.imagen }}" alt="{{ t.rotulo }}" loading="lazy">
+  {%- if t.title or t.fuente %}
+  <p class="tarjeta-pie">{{ t.title or t.fuente }}</p>
+  {%- endif %}
+  {%- elif t.tipo == "cita" %}
+  <blockquote class="tarjeta-texto">{{ t.extracto | safe }}</blockquote>
+  {%- else %}
+  {%- if t.title %}<h3 class="tarjeta-titulo">{{ t.title }}</h3>{% endif %}
+  <div class="tarjeta-texto">{{ t.extracto | safe }}</div>
+  {%- endif %}
+  <a class="tarjeta-enlace" href="{{ t.url }}"><span class="visually-hidden">{{ t.rotulo }}</span></a>
+</article>

@@ -33,12 +33,12 @@
         <ul class="sidebar-links">
           <li><a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>principal</a></li>
           <li><a href="/publicaciones/" {% if page.url == "/publicaciones/" %}aria-current="page"{% endif %}>publicaciones</a></li>
-          <li><a href="/weblog/" {% if page.url.startsWith("/weblog") %}aria-current="page"{% endif %}>weblog</a></li>
-          <li><a href="/lecturas/" {% if page.url == "/lecturas/" %}aria-current="page"{% endif %}>lecturas</a></li>
+          <li><a href="/weblog/" {% if page.url.startsWith("/weblog") and not page.url.startsWith("/weblog/etiquetas") %}aria-current="page"{% endif %}>weblog</a></li>
+          <li><a href="/miscelanea/" {% if page.url.startsWith("/miscelanea") %}aria-current="page"{% endif %}>miscelánea</a></li>
           <li><a href="/enlaces/" {% if page.url == "/enlaces/" %}aria-current="page"{% endif %}>enlaces</a></li>
         </ul>
         <div class="sidebar-icons">
-          <a href="/weblog/etiquetas/" {% if page.url == "/weblog/etiquetas/" %}aria-current="page"{% endif %} aria-label="Etiquetas">
+          <a href="/weblog/etiquetas/" {% if page.url.startsWith("/weblog/etiquetas") %}aria-current="page"{% endif %} aria-label="Etiquetas">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
           </a>
           <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema" onclick="
@@ -59,7 +59,7 @@
       </nav>
     </aside>
 
-    <main class="home-main">
+    <main class="home-main{% if wide %} home-main--wide{% endif %}">
       {{ content | safe }}
     </main>
   </div>

@@ -5,7 +5,8 @@ permalink: /weblog/etiquetas/
 ---
 <section class="writing-index">
   <ol class="post-list">
-    {% for tagObj in collections.orgTags %}
+    {% set todas = (collections.org | comoTarjetas("weblog")).concat(collections.orgFragmentos | comoTarjetas("miscelanea")) %}
+    {% for tagObj in todas | agruparEtiquetas %}
     <li class="post-list-item">
       <a href="/weblog/etiquetas/{{ tagObj.tagName | slugify }}/" class="post-list-link">#{{ tagObj.tagName }}</a>
     </li>

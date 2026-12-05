@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Miscelánea
+permalink: /miscelanea/
+wide: true
+---
+{% set tarjetas = collections.orgFragmentos | comoTarjetas("miscelanea") %}
+<section class="misc">
+  <div class="misc-cabecera">
+    <h1 class="writing-index-heading">Miscelánea</h1>
+  </div>
+
+  <div class="misc-grid" data-barajar>
+    {% for t in tarjetas %}{% include "tarjeta.njk" %}{% endfor %}
+  </div>
+</section>
+{% include "barajar.njk" %}

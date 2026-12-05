@@ -1,0 +1,50 @@
+---
+layout: base.njk
+pagination:
+  data: collections.orgFragmentos
+  size: 1
+  alias: fragmento
+permalink: /miscelanea/{{ fragmento.data.slug | stripLeadingSlash }}/
+eleventyComputed:
+  title: "{{ fragmento.title or 'Miscelánea' }}"
+---
+{% set f = ([fragmento] | comoTarjetas("miscelanea"))[0] %}
+<article class="fragmento fragmento--{{ f.tipo }}">
+  {% if f.title %}<h1 class="post-title">{{ f.title }}</h1>{% endif %}
+
+  {% if f.tipo == "imagen" %}
+  <figure class="fragmento-imagen">
+    <img src="{{ f.imagen }}" alt="{{ f.rotulo }}">
+    {% if f.fuente %}<figcaption>{{ f.fuente }}</figcaption>{% endif %}
+  </figure>
+  {% if f.content | trim %}<div class="post-body">{{ f.content | safe }}</div>{% endif %}
+  {% elif f.tipo == "cita" %}
+  <blockquote class="fragmento-cita">{{ f.content | safe }}</blockquote>
+  {% if f.fuente %}<p class="fragmento-fuente">—{{ f.fuente }}</p>{% endif %}
+  {% else %}
+  <div class="post-body">{{ f.content | demoteHeadings | localizeFootnotes | fixFootnoteLinks | safe }}</div>
+  {% if f.fuente %}<p class="fragmento-fuente">—{{ f.fuente }}</p>{% endif %}
+  {% endif %}
+
+  <p class="fragmento-meta">
+    <time datetime="{{ f.date | isoDate }}">{{ f.date | isoDate }}</time>
+    {% for tag in f.tags %} <a href="/weblog/etiquetas/{{ tag | slugify }}/">#{{ tag }}</a>{% endfor %}
+  </p>
+</article>
+
+<nav class="misc-nav">
+  <a href="/miscelanea/" aria-label="Volver a la miscelánea" title="Volver a la miscelánea"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
+  <a href="/miscelanea/" class="al-azar" aria-label="Otro fragmento al azar" title="Otro fragmento al azar" data-urls="{% for o in collections.orgFragmentos %}/miscelanea/{{ o.data.slug | stripLeadingSlash }}/ {% endfor %}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.539 2.115"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg></a>
+</nav>
+<script>
+  // Point the shuffle icon at a random fragment other than this one.
+  // Without JavaScript it just leads back to the miscelánea.
+  (function () {
+    var a = document.querySelector('.al-azar');
+    var aqui = decodeURI(location.pathname);
+    var urls = a.dataset.urls.trim().split(/\s+/).filter(function (u) {
+      return u && decodeURI(u) !== aqui;
+    });
+    if (urls.length) a.href = urls[Math.floor(Math.random() * urls.length)];
+  })();
+</script>

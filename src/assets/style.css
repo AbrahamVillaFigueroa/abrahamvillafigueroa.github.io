@@ -357,13 +357,137 @@ time {
 }
 
 /* ── Book note ──────────────────────────────────────────── */
-.libro-nav {
+/* ── Miscelánea ─────────────────────────────────────────── */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.home-main.home-main--wide { max-width: 76rem; }
+
+.misc-cabecera .tag-heading { margin-bottom: 0; }
+
+/* Cards span one or two columns (lib/miscelanea.js) and are as tall as
+   their content. The grid script switches to thin rows (.misc-grid--filas)
+   and gives each card the number of rows it needs, which packs the grid
+   like a masonry wall. Without JavaScript, rows just take natural height. */
+.misc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  grid-auto-flow: dense;
+  align-items: start;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.misc-grid--filas {
+  grid-auto-rows: 4px;
+  row-gap: 0;
+}
+.misc-grid--filas > .tarjeta { margin-bottom: 1.25rem; }
+
+.tarjeta {
+  position: relative;
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  background: color-mix(in srgb, var(--fg) 5%, var(--bg));
+}
+.tarjeta--ancha { grid-column: span 2; }
+
+.tarjeta:hover,
+.tarjeta:has(.tarjeta-enlace:focus-visible) {
+  outline: 1px solid var(--accent);
+}
+.tarjeta-enlace { position: absolute; inset: 0; }
+
+.tarjeta-titulo {
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+}
+.tarjeta-texto {
+  margin: 0;
+  line-height: 1.4;
+  hyphens: auto;
+}
+.tarjeta-texto p { margin-bottom: 0.6em; }
+.tarjeta-texto p:last-child { margin-bottom: 0; }
+.tarjeta-texto a { color: inherit; }
+.tarjeta-texto img { display: none; }
+
+.tarjeta--cita .tarjeta-texto { font-size: 1.15rem; line-height: 1.35; }
+.tarjeta--cita.tarjeta--chica .tarjeta-texto { font-size: 1.3rem; }
+.tarjeta--cita .tarjeta-texto p:first-child::before { content: "«"; }
+.tarjeta--cita .tarjeta-texto p:last-child::after { content: "»"; }
+
+.tarjeta--entrada .tarjeta-titulo { font-size: 1.2rem; }
+.tarjeta--entrada .tarjeta-texto { color: var(--fg-muted); }
+
+.tarjeta--imagen { padding: 0; }
+.tarjeta--imagen img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.tarjeta-pie {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.5rem 0.75rem 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: #f2f2f2;
+  background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.tarjeta:hover .tarjeta-pie { opacity: 1; }
+@media (hover: none) { .tarjeta-pie { opacity: 1; } }
+
+/* A fragment's own page */
+.fragmento .post-title { margin-bottom: 1.5rem; }
+/* Quotes read at body size; the source is italic, right-aligned, after an em dash */
+.fragmento-cita {
+  margin: 0;
+  font-size: var(--post-font-size);
+  line-height: 1.45;
+  hyphens: auto;
+}
+.fragmento-cita p { margin-bottom: 1em; }
+.fragmento-cita p:last-child { margin-bottom: 0; }
+.fragmento-fuente {
+  font-style: italic;
+  font-size: var(--post-font-size);
+  text-align: right;
+  margin-top: 1rem;
+}
+.fragmento-imagen { margin: 0 0 1.5rem; }
+.fragmento-imagen img { display: block; max-width: 100%; height: auto; }
+.fragmento-imagen figcaption {
+  font-family: var(--mono);
+  color: var(--fg-muted);
+  margin-top: 0.5rem;
+}
+.fragmento-meta {
   font-family: var(--mono);
   font-size: 1.1rem;
-  margin: var(--space) 0 33vh;
+  color: var(--fg-muted);
+  margin-top: 2rem;
 }
-.libro-nav a { color: var(--fg-muted); text-decoration: none; }
-.libro-nav a:hover { color: var(--accent); }
+.fragmento-meta time { color: inherit; font-size: inherit; }
+.fragmento-meta a { color: var(--fg-muted); text-decoration: none; margin-left: 0.5rem; }
+.fragmento-meta a:hover { color: var(--accent); }
+
+.misc-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  margin: 3rem 0 33vh;
+}
+.misc-nav a { display: inline-flex; color: var(--fg-muted); text-decoration: none; }
+.misc-nav a:hover { color: var(--accent); }
 
 /* ── Writing index ──────────────────────────────────────── */
 .writing-index h1 { margin-bottom: 1.5rem; }
@@ -656,6 +780,16 @@ time {
   text-decoration: none;
 }
 .sidebar-icons a:hover { color: var(--accent); }
+/* Current-page mark for icon links, matching the underline on text links */
+.sidebar-icons a[aria-current="page"] { position: relative; color: var(--fg); }
+.sidebar-icons a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.3em;
+  border-bottom: 1px solid currentColor;
+}
 
 .home-main {
   padding: 3rem 3rem 8rem 3rem;
@@ -754,7 +888,12 @@ time {
     gap: 0.1rem;
   }
 
-  /* 4. Tooltip: clamp to viewport near cursor */
+  /* 4. Miscelánea: one column; cards take their natural height (capped) */
+  .misc-grid { grid-template-columns: 1fr; }
+  .tarjeta--ancha { grid-column: auto; }
+  .fragmento-cita, .fragmento-meta, .fragmento-fuente, .misc-nav { font-size: inherit; }
+
+  /* 5. Tooltip: clamp to viewport near cursor */
   .fn-tooltip {
     position: fixed;
     max-width: calc(100vw - 2rem);

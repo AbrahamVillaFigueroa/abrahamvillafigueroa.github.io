@@ -1,0 +1,41 @@
+{#- Grid behaviour for every .misc-grid:
+    1. [data-barajar] grids are reordered on each load. They are rendered
+       newest-first; the three newest stay at the front (in random order among
+       themselves) and the rest is shuffled.
+    2. Each card spans as many thin grid rows as its content needs, so a card's
+       height follows its content and the grid packs like a masonry wall.
+       A ResizeObserver redoes it when fonts or images load or the width changes.
+    Without JavaScript the grid stays newest-first with natural row heights. -#}
+<script>
+  (function () {
+    function shuffle(a) {
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+    document.querySelectorAll('[data-barajar]').forEach(function (grid) {
+      var items = Array.prototype.slice.call(grid.children);
+      shuffle(items.slice(0, 3)).concat(shuffle(items.slice(3)))
+        .forEach(function (el) { grid.appendChild(el); });
+    });
+
+    if (!('ResizeObserver' in window)) return;
+    var FILA = 4; // px, must match .misc-grid--filas grid-auto-rows
+    function ajustar(card) {
+      var hueco = parseFloat(getComputedStyle(card).marginBottom) || 0;
+      card.style.gridRowEnd = 'span ' + Math.ceil((card.offsetHeight + hueco) / FILA);
+    }
+    var ro = new ResizeObserver(function (entries) {
+      entries.forEach(function (e) { ajustar(e.target); });
+    });
+    document.querySelectorAll('.misc-grid').forEach(function (grid) {
+      grid.classList.add('misc-grid--filas');
+      Array.prototype.forEach.call(grid.children, function (card) {
+        ajustar(card);
+        ro.observe(card);
+      });
+    });
+  })();
+</script>

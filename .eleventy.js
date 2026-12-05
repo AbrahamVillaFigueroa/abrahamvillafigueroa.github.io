@@ -1,6 +1,7 @@
 const orgPlugin = require("eleventy-plugin-org").default;
 const rssPlugin = require("@11ty/eleventy-plugin-rss");
 const path = require("path");
+const misc = require("./lib/miscelanea");
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(orgPlugin, {
@@ -14,8 +15,8 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.addPlugin(orgPlugin, {
-    orgDir: path.join(__dirname, "src/libros"),
-    collectionName: "orgLibros",
+    orgDir: path.join(__dirname, "src/fragmentos"),
+    collectionName: "orgFragmentos",
   });
 
   eleventyConfig.addPlugin(rssPlugin);
@@ -23,6 +24,12 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/docs");
   eleventyConfig.addPassthroughCopy("src/icons");
+  // Images referenced by fragments with #+IMAGEN: img/foto.jpg
+  eleventyConfig.addPassthroughCopy({ "src/fragmentos/img": "miscelanea/img" });
+
+  // Miscelánea: posts and fragments as uniform cards (see lib/miscelanea.js)
+  eleventyConfig.addFilter("comoTarjetas", misc.comoTarjetas);
+  eleventyConfig.addFilter("agruparEtiquetas", misc.agruparEtiquetas);
 
   // Return the first N items of an array
   eleventyConfig.addFilter("head", (arr, n) =>

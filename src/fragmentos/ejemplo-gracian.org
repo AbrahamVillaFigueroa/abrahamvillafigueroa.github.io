@@ -1,0 +1,6 @@
+#+TIPO: cita
+#+FUENTE: Baltasar Gracián, Oráculo manual
+#+DATE: 2026-09-02
+#+FILETAGS: :escritura:
+
+Lo bueno, si breve, dos veces bueno.
