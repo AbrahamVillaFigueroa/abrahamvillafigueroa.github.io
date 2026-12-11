@@ -3,7 +3,7 @@
   {%- if t.tipo == "imagen" %}
   <img src="{{ t.imagen }}" alt="{{ t.rotulo }}" loading="lazy">
   {%- if t.title or t.fuente %}
-  <p class="tarjeta-pie">{{ t.title or t.fuente }}</p>
+  <p class="tarjeta-pie">{% if t.title %}{{ t.title }}{% else %}{{ t.fuenteHtml | safe }}{% endif %}</p>
   {%- endif %}
   {%- elif t.tipo == "cita" %}
   <blockquote class="tarjeta-texto">{{ t.extracto | safe }}</blockquote>

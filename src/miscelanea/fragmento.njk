@@ -15,15 +15,15 @@ eleventyComputed:
   {% if f.tipo == "imagen" %}
   <figure class="fragmento-imagen">
     <img src="{{ f.imagen }}" alt="{{ f.rotulo }}">
-    {% if f.fuente %}<figcaption>{{ f.fuente }}</figcaption>{% endif %}
+    {% if f.fuente %}<figcaption>{{ f.fuenteHtml | safe }}</figcaption>{% endif %}
   </figure>
   {% if f.content | trim %}<div class="post-body">{{ f.content | safe }}</div>{% endif %}
   {% elif f.tipo == "cita" %}
   <blockquote class="fragmento-cita">{{ f.content | safe }}</blockquote>
-  {% if f.fuente %}<p class="fragmento-fuente">—{{ f.fuente }}</p>{% endif %}
+  {% if f.fuente %}<p class="fragmento-fuente">—{{ f.fuenteHtml | safe }}</p>{% endif %}
   {% else %}
   <div class="post-body">{{ f.content | demoteHeadings | localizeFootnotes | fixFootnoteLinks | safe }}</div>
-  {% if f.fuente %}<p class="fragmento-fuente">—{{ f.fuente }}</p>{% endif %}
+  {% if f.fuente %}<p class="fragmento-fuente">—{{ f.fuenteHtml | safe }}</p>{% endif %}
   {% endif %}
 
   <p class="fragmento-meta">

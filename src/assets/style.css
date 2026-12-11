@@ -447,7 +447,8 @@ time {
 
 /* A fragment's own page */
 .fragmento .post-title { margin-bottom: 1.5rem; }
-/* Quotes read at body size; the source is italic, right-aligned, after an em dash */
+/* Quotes read at body size; the source is right-aligned, after an em dash.
+   It is upright: only a work's title in it is italic (<em>, from /Obra/ in #+FUENTE:) */
 .fragmento-cita {
   margin: 0;
   font-size: var(--post-font-size);
@@ -457,7 +458,6 @@ time {
 .fragmento-cita p { margin-bottom: 1em; }
 .fragmento-cita p:last-child { margin-bottom: 0; }
 .fragmento-fuente {
-  font-style: italic;
   font-size: var(--post-font-size);
   text-align: right;
   margin-top: 1rem;

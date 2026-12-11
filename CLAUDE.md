@@ -92,7 +92,7 @@ Create a `.org` file in `src/fragmentos/`. Every keyword except `#+DATE:` is opt
 ```org
 #+TIPO: cita              ← cita | imagen | nota (default: nota, or imagen if #+IMAGEN: is set)
 #+TITLE: Opcional
-#+FUENTE: Autor, obra     ← attribution for a quote, caption for an image
+#+FUENTE: Autor, /Obra/, p. 12  ← attribution for a quote, caption for an image
 #+IMAGEN: img/foto.jpg    ← relative to src/fragmentos/ (or an absolute URL)
 #+FORMATO: vertical       ← images only: horizontal (default, two columns) | vertical (one column)
 #+DATE: 2026-12-05
@@ -100,6 +100,8 @@ Create a `.org` file in `src/fragmentos/`. Every keyword except `#+DATE:` is opt
 
 Texto de la cita o de la nota.
 ```
+
+`#+FUENTE:` is plain text with org italics: put a book's or whole work's title in `/slashes/` and an article's or chapter's in “quotes” (`Autor, “Artículo”, p. 3`). Only the title is italic; the rest of the line is upright (`fuenteHtml` in `lib/miscelanea.js`). sitio's papis completion writes it this way.
 
 - Tags are the **same** as the weblog's: `/weblog/etiquetas/<tag>/` shows posts and fragments together in one grid, without distinguishing them.
 - The grid is reordered on every visit: the three newest items stay at the front (shuffled among themselves) and the rest is shuffled (newest-first without JavaScript). A card spans one or two columns by type and length (`tamano()` in `lib/miscelanea.js`) and is as tall as its content (the script in `_includes/barajar.njk` sizes each card's grid rows). Text past a word budget (`PRESUPUESTO`) is cut with "…" and read in full on the fragment's page. Quote cards don't show the source.
