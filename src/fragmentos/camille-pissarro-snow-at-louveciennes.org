@@ -1,0 +1,4 @@
+#+IMAGEN: img/camille-pissarro-snow-at-louveciennes.jpg
+#+FUENTE: /Louveciennes, Chemin de Creux/, Camille Pissarro
+#+DATE: 2026-12-10
+#+FILETAGS: :invierno:

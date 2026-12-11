@@ -1,0 +1,6 @@
+#+TIPO: cita
+#+FUENTE: Paul Valéry, /Œuvres/, p. 485
+#+DATE: 2026-12-10
+#+FILETAGS: :poeta:
+
+Si j’allais philosopher sur ce point, il faudrait bien marquer ici que le poète n’est pas un être particulièrement social. Dans la mesure où il est poète, il n’entre dans aucune organisation utilitaire. Le respect des lois civiles expire au seuil de l’antre où se forment ses vers. Les plus grands, Shakespeare comme Hugo, ont imaginé et animé de préférence des êtres irréguliers, des rebelles à toute autorité, des amants adultères, dont ils font des héros et des personnages sympathiques.
