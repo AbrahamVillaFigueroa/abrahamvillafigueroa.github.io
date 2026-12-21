@@ -1,0 +1,5 @@
+#+IMAGEN: img/paul-klee-with-the-dot.jpg
+#+FUENTE: /Mit dem Punkt/, Paul Klee, 1916
+#+DATE: 2026-12-21
+
+Paul Klee, 1915: «A medida que este mundo se vuelve más horrible, el arte se hace más abstracto; un mundo en paz produce arte realista».
