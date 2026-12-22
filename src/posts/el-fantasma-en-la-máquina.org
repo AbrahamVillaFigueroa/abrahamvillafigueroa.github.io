@@ -1,5 +1,6 @@
 #+title: El fantasma en la máquina
 #+date: 2026-12-22
+#+filetags: :ia:tecnología:escritura:arte:
 
 El reciente escándalo por una novela peruana que resultó haber sido escrita, muy probablemente, por inteligencia artificial generativa es menos un escándalo por mentira u omisión que por la mediocridad de lo premiado.
 
