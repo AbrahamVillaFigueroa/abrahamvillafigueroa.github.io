@@ -144,6 +144,10 @@ All styles are in `src/assets/style.css`. Design tokens are CSS custom propertie
 
 The dark-mode toggle button in `base.njk` sets `data-theme` on `<html>` and persists the choice in `localStorage`. A small inline `<script>` in `<head>` applies the saved theme before paint to avoid flash.
 
+## Copyright and licence
+
+Abraham's own texts are CC BY-NC-ND 4.0. The footer in `base.njk` (`.pie`) and the feed's `<rights>` say so, from `license` and `year` in `src/_data/site.js`. "Salvo material ajeno" excludes quotes, other people's images, the fonts and the ASCII art. A CC licence can't be withdrawn from copies already out, so don't change it without asking.
+
 ## Deployment
 
 Push to `main` → GitHub Actions builds the site and deploys `_site/` to GitHub Pages via the official Pages actions. Requires **Settings → Pages → Source: GitHub Actions** to be enabled in the repo.

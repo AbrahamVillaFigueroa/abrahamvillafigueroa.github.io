@@ -10,4 +10,10 @@ module.exports = {
     email: "aavillafigueroa@gmail.com",
   },
   language: "es",
+  // Footer (base.njk) and feed <rights>. The year is that of the build.
+  year: new Date().getFullYear(),
+  license: {
+    name: "CC BY-NC-ND 4.0",
+    url: "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es",
+  },
 };

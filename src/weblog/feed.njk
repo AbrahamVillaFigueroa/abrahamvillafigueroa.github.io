@@ -13,6 +13,7 @@ eleventyExcludeFromCollections: true
     <name>{{ site.author.name }}</name>
     <uri>https://letterbird.co/a-v-f</uri>
   </author>
+  <rights>D. R. © {{ site.year }} {{ site.author.name }}. {{ site.license.name }} ({{ site.license.url }}), salvo material ajeno.</rights>
   {% for post in collections.org | head(20) %}
   <entry>
     <title>{{ post.title }}</title>

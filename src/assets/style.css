@@ -754,10 +754,25 @@ time {
 }
 
 .home-main {
-  padding: 3rem 3rem 8rem 3rem;
+  display: flex;
+  flex-direction: column;
+  padding: 3rem;
   max-width: calc(var(--measure) + 4rem);
   min-width: 0;
 }
+
+/* Copyright and licence line: at the foot of the column, or of the window
+   on short pages */
+.pie {
+  margin-top: auto;
+  padding-top: 4rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--fg-muted);
+}
+.pie a { white-space: nowrap; }
+.pie a:not(:hover, :focus-visible) { color: inherit; }
 
 /* ── Responsive ─────────────────────────────────────────── */
 @media (max-width: 760px) {
@@ -800,7 +815,7 @@ time {
   }
 
   .home-main {
-    padding: 1.5rem 1.25rem 6rem;
+    padding: 1.5rem 1.25rem 3rem;
   }
 }
 
