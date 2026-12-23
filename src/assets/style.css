@@ -691,6 +691,7 @@ time {
   display: grid;
   grid-template-columns: auto 1fr;
   min-height: 100vh;
+  overflow-x: clip; /* .post-nav's line runs past the window edge */
 }
 
 .home-sidebar {
