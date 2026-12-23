@@ -44,7 +44,7 @@ src/
     base.njk          # the only HTML layout (sidebar nav, dark-mode toggle, inline SVG icons)
   assets/
     style.css         # all styles — no frameworks, no build step
-    fonts/            # self-hosted WOFF2 fonts (Literata serif, Triplicate mono)
+    fonts/            # self-hosted WOFF2 fonts (Literata serif, Courier Prime mono, both OFL; the repo is public, so no commercial fonts here)
   index.njk           # homepage (intro + 4 most recent posts)
   posts/              # org-mode blog posts (one file = one post) → /weblog/<slug>/
   pages/              # org-mode standalone pages (enlaces) → /<slug>/

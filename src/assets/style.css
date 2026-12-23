@@ -31,39 +31,49 @@
   font-display: swap;
   size-adjust: 94%;
 }
+/* The ascent and descent are Triplicate's (the previous mono): Courier Prime's
+   own make the lines that mix it with Literata taller. */
 @font-face {
-  font-family: "Triplicate";
-  src: url("/assets/fonts/triplicate/triplicate-t4.woff2") format("woff2");
+  font-family: "Courier Prime";
+  src: url("/assets/fonts/courier-prime/courier-prime.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  ascent-override: 94.2%;
+  descent-override: 26.3%;
 }
 @font-face {
-  font-family: "Triplicate";
-  src: url("/assets/fonts/triplicate/triplicate-t4-italic.woff2") format("woff2");
+  font-family: "Courier Prime";
+  src: url("/assets/fonts/courier-prime/courier-prime-italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
+  ascent-override: 94.2%;
+  descent-override: 26.3%;
 }
 @font-face {
-  font-family: "Triplicate";
-  src: url("/assets/fonts/triplicate/triplicate-t4-bold.woff2") format("woff2");
+  font-family: "Courier Prime";
+  src: url("/assets/fonts/courier-prime/courier-prime-bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+  ascent-override: 94.2%;
+  descent-override: 26.3%;
 }
 @font-face {
-  font-family: "Triplicate";
-  src: url("/assets/fonts/triplicate/triplicate-t4-bold-italic.woff2") format("woff2");
+  font-family: "Courier Prime";
+  src: url("/assets/fonts/courier-prime/courier-prime-bold-italic.woff2") format("woff2");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
+  ascent-override: 94.2%;
+  descent-override: 26.3%;
 }
 
 /* ── Variables ─────────────────────────────────────────── */
 :root {
   --serif: "Literata", Georgia, serif;
-  --mono: "Triplicate", "SFMono-Regular", Consolas, monospace;
+  --mono: "Courier Prime", "SFMono-Regular", Consolas, monospace;
 
   --accent:   #890017;
   --fg:       #1a1a1a;
