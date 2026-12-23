@@ -140,6 +140,8 @@ The RSS plugin (`@11ty/eleventy-plugin-rss`) also adds `dateToRfc3339` and `getN
 
 All styles are in `src/assets/style.css`. Design tokens are CSS custom properties on `:root` (light) and `[data-theme="dark"]`. No JavaScript build step — the CSS is copied as-is.
 
+**Links have one format, defined once** in the "Links" section of `style.css`: text colour with a thin grey underline; on hover or keyboard focus, text and underline turn `--accent`. The current page's link has a thicker underline. Icon links (an `a` whose direct child is an `.icon`) go from grey to `--accent` with no underline, and cards get an accent outline. Don't add link colours or underlines to a section's own rules.
+
 The dark-mode toggle button in `base.njk` sets `data-theme` on `<html>` and persists the choice in `localStorage`. A small inline `<script>` in `<head>` applies the saved theme before paint to avoid flash.
 
 ## Deployment

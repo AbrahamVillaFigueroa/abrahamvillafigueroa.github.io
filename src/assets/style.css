@@ -100,7 +100,7 @@
   color: var(--fg-muted);
   padding: 0;
 }
-.theme-toggle:hover { color: var(--accent); }
+.theme-toggle:is(:hover, :focus-visible) { color: var(--accent); }
 .theme-toggle .icon-sun { display: none; }
 [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
@@ -128,12 +128,31 @@ h1, h2, h3, h4 {
 h1 { font-size: 1.55rem; }
 h2 { font-size: 1.45rem; }
 
+/* ── Links ──────────────────────────────────────────────────
+   One format for the whole site; don't restyle links per section.
+   Text: body colour with a thin grey underline; on hover (or keyboard
+   focus) text and underline take the accent. The current page's link has
+   a thicker underline. Icons: grey, accent on hover, no underline.
+   Cards (.tarjeta) are one big link: an accent outline on hover. */
 a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
+  color: var(--fg);
+  text-decoration: underline 1px color-mix(in srgb, var(--fg) 40%, transparent);
+  text-underline-offset: 0.18em;
 }
-a:hover { text-decoration-thickness: 2px; }
+a:hover,
+a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+a[aria-current="page"] {
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+}
+a:has(> .icon) {
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+a:has(> .icon):is(:hover, :focus-visible) { color: var(--accent); }
 
 p { margin: 0; text-wrap: pretty; }
 
@@ -159,7 +178,6 @@ time {
   font-variant-numeric: oldstyle-nums;
 }
 .home-intro p { margin-bottom: 1em; font-size: var(--post-font-size); }
-.home-intro a { color: var(--fg); }
 .home-intro h1 { font-size: 2rem; margin-bottom: 0.75rem; }
 
 /* Animated ASCII art from ascii.rest (vendored in assets/ascii/). 65 columns
@@ -200,8 +218,6 @@ time {
   font-size: var(--post-font-size);
   margin-top: 0;
 }
-.home-recent-list a { color: var(--fg); text-decoration: none; }
-.home-recent-list a:hover { color: var(--accent); }
 
 
 /* ── Post list ──────────────────────────────────────────── */
@@ -219,47 +235,12 @@ time {
 }
 
 .post-list-link {
-  color: var(--fg);
-  text-decoration: none;
   display: block;
   padding-left: 12ch;
   text-indent: -12ch;
 }
-.post-list-link:hover { color: var(--accent); text-decoration: underline; }
 .post-list-title { font-family: var(--serif); }
 .post-list-tags { display: none; }
-
-/* ── Tag nav ────────────────────────────────────────────── */
-.tag-nav {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-}
-.tag-nav-label { color: var(--fg-muted); }
-
-.tag-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.tag-list a {
-  color: var(--fg-muted);
-  text-decoration: none;
-  border: 1px solid var(--border);
-  padding: 0.1em 0.5em;
-  border-radius: 2px;
-}
-.tag-list a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
 
 /* ── Publicaciones ──────────────────────────────────────── */
 .publicaciones {
@@ -294,11 +275,6 @@ time {
 .publicaciones h2 + ol {
   margin-top: 0.25rem;
 }
-.publicaciones a {
-  color: var(--fg);
-  text-decoration: none;
-}
-.publicaciones a:hover { color: var(--accent); text-decoration: underline; }
 
 /* ── Lecturas table ─────────────────────────────────────── */
 .publicaciones table {
@@ -418,7 +394,8 @@ time {
 }
 .tarjeta-texto p { margin-bottom: 0.6em; }
 .tarjeta-texto p:last-child { margin-bottom: 0; }
-.tarjeta-texto a { color: inherit; }
+/* Not clickable (the card's own link covers them), so not marked as links */
+.tarjeta-texto a { color: inherit; text-decoration: none; }
 .tarjeta-texto img { display: none; }
 
 .tarjeta--cita .tarjeta-texto { font-size: 1.15rem; line-height: 1.35; }
@@ -480,8 +457,7 @@ time {
   margin-top: 2rem;
 }
 .fragmento-meta time { color: inherit; font-size: inherit; }
-.fragmento-meta a { color: var(--fg-muted); text-decoration: none; margin-left: 0.5rem; }
-.fragmento-meta a:hover { color: var(--accent); }
+.fragmento-meta a { margin-left: 0.5rem; }
 
 .misc-nav {
   display: flex;
@@ -490,8 +466,7 @@ time {
   font-size: 1.1rem;
   margin: 3rem 0 33vh;
 }
-.misc-nav a { display: inline-flex; color: var(--fg-muted); text-decoration: none; }
-.misc-nav a:hover { color: var(--accent); }
+.misc-nav a { display: inline-flex; }
 
 /* ── Writing index ──────────────────────────────────────── */
 .writing-index h1 { margin-bottom: 1.5rem; }
@@ -554,8 +529,6 @@ time {
   font-family: var(--mono);
   font-size: 1.1rem;
 }
-.post-tags a { color: var(--fg-muted); text-decoration: none; }
-.post-tags a:hover { color: var(--accent); }
 
 .post-body {
   hyphens: auto;
@@ -563,8 +536,6 @@ time {
   line-height: 1.45;
   font-variant-numeric: oldstyle-nums;
 }
-.post-body a { color: var(--fg); }
-.post-body a:hover { color: var(--accent); }
 .post-body p { font-size: var(--post-font-size); margin-bottom: 1em; }
 .post-body p:last-child { margin-bottom: 0; }
 .post-body h2,
@@ -709,8 +680,6 @@ time {
   height: 1px;
   background: var(--border);
 }
-.post-nav a { color: var(--fg-muted); text-decoration: none; }
-.post-nav a:hover { color: var(--accent); }
 .post-nav-disabled { color: var(--border); cursor: default; }
 
 /* ── Homepage sidebar layout ────────────────────────────── */
@@ -759,16 +728,6 @@ time {
   gap: 0.3rem;
 }
 
-.sidebar-links a {
-  color: var(--fg);
-  text-decoration: none;
-}
-.sidebar-links a:hover { color: var(--accent); }
-.sidebar-links a[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 .sidebar-icons {
   display: flex;
   align-items: center;
@@ -780,19 +739,17 @@ time {
 .sidebar-icons button {
   display: flex;
   align-items: center;
-  color: var(--fg-muted);
-  text-decoration: none;
 }
-.sidebar-icons a:hover { color: var(--accent); }
 /* Current-page mark for icon links, matching the underline on text links */
-.sidebar-icons a[aria-current="page"] { position: relative; color: var(--fg); }
+.sidebar-icons a[aria-current="page"] { position: relative; }
+.sidebar-icons a[aria-current="page"]:not(:hover, :focus-visible) { color: var(--fg); }
 .sidebar-icons a[aria-current="page"]::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: -0.3em;
-  border-bottom: 1px solid currentColor;
+  border-bottom: 2px solid currentColor;
 }
 
 .home-main {
