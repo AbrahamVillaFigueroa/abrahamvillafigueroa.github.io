@@ -80,6 +80,7 @@
   --fg-muted: #666;
   --bg:       #EFEFEF;
   --border:   #e0ddd8;
+  --underline: color-mix(in srgb, var(--fg) 40%, transparent);
 
   --measure: 40rem;
   --space:   1.0rem;
@@ -92,6 +93,7 @@
   --fg-muted: #9a948e;
   --bg:       #1E1E1B;
   --border:   #2e2c29;
+  --underline: color-mix(in srgb, var(--fg) 70%, transparent); /* thin light lines look fainter on dark */
 }
 
 /* ── Icons ──────────────────────────────────────────────── */
@@ -146,7 +148,7 @@ h2 { font-size: 1.45rem; }
    Cards (.tarjeta) are one big link: an accent outline on hover. */
 a {
   color: var(--fg);
-  text-decoration: underline 1px color-mix(in srgb, var(--fg) 40%, transparent);
+  text-decoration: underline 1px var(--underline);
   text-underline-offset: 0.18em;
 }
 a:hover,
