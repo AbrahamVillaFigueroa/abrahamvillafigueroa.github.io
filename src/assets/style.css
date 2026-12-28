@@ -81,6 +81,7 @@
   --bg:       #EFEFEF;
   --border:   #e0ddd8;
   --underline: color-mix(in srgb, var(--fg) 40%, transparent);
+  --selection: color-mix(in srgb, var(--accent) 20%, var(--bg));
 
   --measure: 40rem;
   --space:   1.0rem;
@@ -94,6 +95,7 @@
   --bg:       #1E1E1B;
   --border:   #2e2c29;
   --underline: color-mix(in srgb, var(--fg) 70%, transparent); /* thin light lines look fainter on dark */
+  --selection: color-mix(in srgb, var(--accent) 30%, var(--bg));
 }
 
 /* ── Icons ──────────────────────────────────────────────── */
@@ -128,6 +130,9 @@ body {
   font-size: 1rem;
   line-height: 1.2;
 }
+
+/* Selected text: a tint of the accent; the text keeps its own colour */
+::selection { background: var(--selection); }
 
 /* ── Typography ─────────────────────────────────────────── */
 h1, h2, h3, h4 {
