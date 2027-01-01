@@ -7,7 +7,7 @@ permalink: /publicaciones/
 
 ## Crítica literaria
 
-[Sobre *Atlas de (otro) México*, de Rafael Lemus, en *Crticisismo*](https://criticismo.com/contra-el-mito-de-la-historia/)
+[Sobre *Atlas de (otro) México*, de Rafael Lemus, en *Criticismo*](https://criticismo.com/contra-el-mito-de-la-historia/)
 
 [Sobre *Tus sueños imperios han sido*, de Álvaro Enrigue, en *Criticismo*](https://criticismo.com/contra-el-mito-de-la-historia/)
 
